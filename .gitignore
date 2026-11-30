@@ -4,4 +4,3 @@ dist/
 /verification/*.mp4
 
 .DS_Store
-/public/hand/hand_landmarker.task
