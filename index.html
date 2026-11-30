@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#091b25" />
+    <meta name="description" content="穿过极夜雪林，用指尖牵引星尘，唤醒林间的圣诞树。实时交互光影作品。" />
+    <title>极夜颂歌 · Christmas Universe</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a242e'/%3E%3Cpath fill='%23ddbc88' d='m16 1 2 12 10-5-9 8 10 4-11-2-2 13-2-13-11 2 10-4-9-8 10 5z'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <main id="exhibit" data-phase="loading" data-scatter="false" data-travel="false" data-theme="false">
+      <div
+        id="stage"
+        tabindex="0"
+        role="application"
+        aria-label="极夜雪林。按住画面吸引星尘，松开排斥，轻触礼盒开启。"
+      ></div>
+      <div class="inscription overlay">
+        <span class="seal" aria-hidden="true">✧</span>
+        <div>
+          <h1>极夜颂歌</h1>
+          <em lang="en">Christmas Universe</em>
+        </div>
+      </div>
+      <div class="instruments overlay">
+        <button data-action="sound" aria-label="开启配乐" aria-pressed="false" title="配乐">
+          <svg><use href="#audio" /></svg>
+        </button>
+        <button data-action="camera" aria-label="开启摄像头手势" aria-pressed="false" title="摄像头手势">
+          <svg><use href="#palm" /></svg>
+        </button>
+        <button data-action="wish" aria-label="写祝福并分享" aria-expanded="false" aria-controls="wish" title="写祝福 · 分享">
+          <svg><use href="#card" /></svg>
+        </button>
+        <button data-action="clean" aria-label="隐藏全部界面，双击画面或按 Esc 恢复" title="净屏 · 双击返回">
+          <svg><use href="#frame" /></svg>
+        </button>
+      </div>
+      <div class="chapter overlay">
+        <span class="alive"></span><span id="chapter">进入雪林</span><i></i
+        ><button data-action="skip">跳过序幕 <span>»</span></button
+        ><button data-action="replay" hidden title="重播序幕">
+          <svg><use href="#again" /></svg>重播
+        </button>
+      </div>
+      <div class="field-tools overlay" role="group" aria-label="场景交互">
+        <p id="hint">按住引力 · 松开斥力 · 轻触礼盒</p>
+        <div class="toolrow">
+          <button data-action="scatter" aria-pressed="false">
+            <svg><use href="#burst" /></svg><span>解体</span>
+          </button>
+          <button data-action="wave">
+            <svg><use href="#rings" /></svg><span>光波</span>
+          </button>
+          <button data-action="travel" aria-pressed="false">
+            <svg><use href="#lens" /></svg><span>穿行</span>
+          </button>
+          <button data-action="theme" aria-pressed="false">
+            <svg><use href="#veil" /></svg><span>换景</span>
+          </button>
+        </div>
+      </div>
+      <div id="hand-preview" class="overlay" role="group" aria-label="手势预览" data-state="idle" hidden>
+        <div class="hand-view"><canvas aria-hidden="true"></canvas></div>
+        <p class="hand-state"></p>
+        <ul class="hand-legend"></ul>
+      </div>
+      <form id="wish" class="overlay" aria-label="写祝福" autocomplete="off" hidden>
+        <button type="button" class="wish-x" data-action="wish-close" aria-label="关闭">×</button>
+        <p class="wish-title">写给谁的圣诞</p>
+        <label for="wish-name" class="wish-label">TA 的名字</label>
+        <input id="wish-name" type="text" maxlength="24" placeholder="例如：张三" enterkeyhint="done" spellcheck="false" />
+        <p id="wish-preview" aria-live="polite"></p>
+        <div class="wish-row">
+          <button type="submit" class="wish-main">复制专属链接</button>
+          <button type="button" data-action="wish-share">分享</button>
+        </div>
+        <p class="wish-note">对方打开链接，看到的就是自己的名字</p>
+      </form>
+      <div id="notice" role="status"></div>
+      <button id="exit-clean" hidden>恢复界面</button>
+      <div id="unavailable" hidden>
+        <p>实时雪境需要 WebGL 2 和浮点渲染支持。</p>
+        <button id="retry">重新载入</button>
+      </div>
+    </main>
+    <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+      <defs>
+        <symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4" /></symbol>
+        <symbol id="palm" viewBox="0 0 24 24">
+          <path
+            d="M6.8 13V6.8a1.45 1.45 0 0 1 2.9 0v5.5-8.1a1.45 1.45 0 0 1 2.9 0v8-7a1.4 1.4 0 0 1 2.8 0v7-4.7a1.4 1.4 0 0 1 2.8 0v7.3c0 4-2.1 6.9-6 6.9-3 0-4.6-1.9-6.1-4.3l-2.4-4.1c-.8-1.6 1-2.6 2.1-1.3l2 2.3"
+          />
+        </symbol>
+        <symbol id="card" viewBox="0 0 24 24">
+          <path d="M3 6.5h18v12H3zM3 7l9 7 9-7M12 2.2v2.2M8.6 3.4l.8 1.2m6-1.2-.8 1.2" />
+        </symbol>
+        <symbol id="frame" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" /></symbol>
+        <symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .8 6M4 4v6h6" /></symbol>
+        <symbol id="burst" viewBox="0 0 24 24">
+          <path d="m12 2 1.3 8.5L22 12l-8.7 1.4L12 22l-1.4-8.6L2 12l8.6-1.5Z" />
+          <path d="m4.5 4.5 3.4 3.4m8.2 8.2 3.4 3.4m0-15-3.4 3.4m-8.2 8.2-3.4 3.4" />
+        </symbol>
+        <symbol id="rings" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="14.8" rx="9.8" ry="4.6" />
+          <ellipse cx="12" cy="13" rx="5.8" ry="2.9" />
+          <path d="M12 3v9m-2.2-6.8L12 3l2.2 2.2" />
+        </symbol>
+        <symbol id="lens" viewBox="0 0 24 24">
+          <path d="M3 19 21 5l-7 15-3-6Z" />
+          <path d="m11 14 10-9" />
+        </symbol>
+        <symbol id="veil" viewBox="0 0 24 24">
+          <path d="M2 15c4-1 4-11 9-10s2 13 11 5M2 19c5-1 5-11 10-10s2 13 10 5" />
+        </symbol>
+      </defs>
+    </svg>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
